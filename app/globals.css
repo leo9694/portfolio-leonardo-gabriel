@@ -332,7 +332,6 @@ em {
   border-radius: inherit;
   object-fit: cover;
   object-position: center 43%;
-  filter: grayscale(1) sepia(0.13);
   position: absolute;
 }
 .portrait:before {
