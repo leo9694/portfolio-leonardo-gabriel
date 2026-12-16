@@ -1,0 +1,220 @@
+{
+  "name": "Leonardo Gabriel",
+  "role": "Desenvolvedor Full Stack",
+  "city": "Jaciara, Mato Grosso, Brasil",
+  "email": "leop.gabriel9@gmail.com",
+  "phone": "(66) 99721-2427",
+  "whatsapp": "https://wa.me/5566997212427",
+  "github": "https://github.com/leo9694",
+  "linkedin": "https://www.linkedin.com/in/leonardo-gabriel-42a861210/",
+  "site": "https://leogabriel.shop/",
+  "pdf": "/curriculo-leonardo-gabriel.pdf",
+  "intro": "Especialista em desenvolvimento de APIs, integração de sistemas, inteligência artificial e automação de processos.",
+  "jobs": [
+    [
+      "Norte Sul Sementes",
+      "Desenvolvedor Full Stack e Responsável pela TI",
+      "Jan 2026 — Atual",
+      "Levanto requisitos com as equipes, desenvolvo sistemas internos e acompanho a implantação e a manutenção em produção. Crio e consumo APIs REST para integrar o ERP Sankhya e a WhatsApp Business Cloud API. Automatizo processos comerciais e logísticos, desenvolvo aplicações com IA, administro servidores, faço consultas e manutenção de bancos de dados e dou suporte aos usuários."
+    ],
+    [
+      "Norte Sul Sementes",
+      "Assistente de TI",
+      "Abr 2024 — Dez 2025",
+      "Atendi usuários, fiz a manutenção de computadores e sistemas e apoiei a operação da infraestrutura. Identifiquei rotinas repetitivas e desenvolvi melhorias internas para automatizá-las."
+    ],
+    [
+      "WebTech",
+      "Programador Web",
+      "Ago 2021 — Jan 2023",
+      "Desenvolvi e mantive sistemas de compensação previdenciária para o Rio Grande do Norte e o Pará com Ruby on Rails, JavaScript, PostgreSQL, SQL, Bootstrap e AWS."
+    ],
+    [
+      "WebTech",
+      "Estagiário de Desenvolvimento Web",
+      "Nov 2020 — Ago 2021",
+      "Implementei e testei funcionalidades, corrigi falhas em aplicações Ruby on Rails e fiz consultas em PostgreSQL."
+    ],
+    [
+      "EIT — UFMT",
+      "Estagiário de Desenvolvimento Web",
+      "Abr 2019 — Set 2021",
+      "Desenvolvi um portal institucional em WordPress para publicação de notícias, cadastro de e-mails e envio de notificações."
+    ],
+    [
+      "PRAE — UFMT",
+      "Estagiário de Desenvolvimento Web",
+      "Abr 2017 — Set 2018",
+      "Levantei requisitos e desenvolvi um sistema de cadastro e análise do perfil de estudantes com PHP, HTML, Bootstrap e MySQL."
+    ]
+  ],
+  "education": [
+    [
+      "Ciência da Computação",
+      "Universidade Federal de Mato Grosso — UFMT",
+      "Graduação não concluída"
+    ],
+    [
+      "Técnico em Informática",
+      "Escola Estadual Antônio Ferreira Sobrinho — Jaciara, MT",
+      "Concluído em 2015"
+    ]
+  ],
+  "courses": [
+    "NLW Together — ReactJS",
+    "MySQL — Consultas com Join",
+    "Trabalhando com Componentes em React",
+    "Curso Web Moderno Completo com JavaScript 2021 + Projetos",
+    "Docker para Desenvolvedores Ruby on Rails",
+    "TDD com Ruby on Rails, RSpec e Capybara",
+    "Ruby on Rails 5.x — Do início ao fim"
+  ],
+  "languages": [
+    "Português — Nativo",
+    "Inglês — Básico"
+  ],
+  "skills": {
+    "Linguagens": "JavaScript, TypeScript, Python, Ruby, PHP, Java, C#, SQL, GDScript",
+    "Frontend": "React, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap, Vite, WordPress, PWA",
+    "Desenvolvimento mobile": "React Native, Expo",
+    "Backend": "Node.js, Express, Fastify, Ruby on Rails, REST, Webhooks, Socket.IO, SSE, Zod",
+    "Inteligência artificial e automação": "OpenAI API, Codex, Claude Code, Cursor, n8n, Agentes de IA, IA generativa, Automação de processos",
+    "Bancos de dados": "PostgreSQL, Oracle, MySQL, SQL Server, SQLite, IndexedDB, Prisma, Drizzle ORM",
+    "Infraestrutura e DevOps": "Linux, Windows Server, Docker, Git, GitHub, AWS, Nginx, PM2, Cloudflare",
+    "Integrações": "ERP Sankhya, WhatsApp Cloud API, APIs externas, SSW",
+    "Testes": "Vitest, Playwright, Jest, RSpec, Capybara",
+    "Outras competências": "Godot, Geração procedural, Edição de imagens, Edição de vídeos, FFmpeg"
+  },
+  "projects": [
+    {
+      "title": "Força de Vendas",
+      "repo": "norte-sul-forca-vendas",
+      "filters": [
+        1,
+        2,
+        4
+      ],
+      "problem": "Vendedores precisam montar pedidos durante visitas, mesmo quando o sinal de internet cai.",
+      "solution": "Desenvolvi uma PWA que mantém o catálogo e a carteira disponíveis offline e envia o pedido ao Sankhya após confirmação.",
+      "challenge": "Preservar rascunhos e regras de quantidade ao alternar entre trabalho offline e sincronização.",
+      "features": [
+        "Consulta de clientes e preços",
+        "Carrinho offline",
+        "Recuperação do rascunho e envio ao ERP"
+      ],
+      "stack": "React, TypeScript, Node.js, IndexedDB, SQLite, APIs REST, PWA",
+      "images": {
+        "produtos": "Catálogo de produtos",
+        "carrinho": "Carrinho do pedido",
+        "finalizacao": "Finalização do pedido",
+        "visao-geral-mobile": "Visão geral no celular"
+      }
+    },
+    {
+      "title": "Fila de Conferência — NS Logística",
+      "repo": "fila-conferencia",
+      "filters": [
+        1,
+        2,
+        4
+      ],
+      "problem": "Para responder sobre uma entrega, o atendimento precisa saber o que já foi separado, conferido e faturado.",
+      "solution": "Integrei estoque, conferência de pedidos, faturamento e rastreio ao Sankhya e ao atendimento por WhatsApp.",
+      "challenge": "Manter o painel atualizado enquanto a conferência altera o estado dos pedidos no ERP.",
+      "features": [
+        "Contagem de estoque",
+        "Conferência e confirmação de notas",
+        "Acompanhamento de entregas e fretes"
+      ],
+      "stack": "Node.js, Express, JavaScript, Socket.IO, APIs REST, SQL, SSE",
+      "images": {
+        "rastreio": "Rastreio de entregas",
+        "fila": "Fila de conferência",
+        "conferencia": "Conferência de itens",
+        "contagem": "Contagem de estoque"
+      }
+    },
+    {
+      "title": "New Reino",
+      "repo": "new-reino",
+      "filters": [
+        5
+      ],
+      "problem": "Como gerar um mundo 3D em que a vegetação muda conforme o relevo e a disponibilidade de água?",
+      "solution": "Desenvolvo em Godot um motor procedural que cruza altitude, temperatura e umidade para distribuir biomas.",
+      "challenge": "Equilibrar a densidade da vegetação com o custo de renderização de grandes extensões de terreno.",
+      "features": [
+        "Geração de terrenos por semente",
+        "Distribuição de vegetação",
+        "Simulação ambiental"
+      ],
+      "stack": "Godot, GDScript, Geração procedural, Otimização, Simulação",
+      "images": {
+        "luminescent-forest-night": "Floresta Luminescente",
+        "ancestral-swamp-lake": "Pântano Ancestral",
+        "titan-forest-ground": "Floresta Gigante (Floresta dos Titãs)"
+      }
+    },
+    {
+      "title": "Meu Financeiro — Zod",
+      "repo": "meu-financeiro",
+      "filters": [
+        1,
+        3,
+        4
+      ],
+      "problem": "Uma compra à vista cabe no saldo de hoje, mas quanto sobra depois das contas do mês?",
+      "solution": "Criei o Zod, um agente de IA que consulta movimentações e compara o impacto de diferentes formas de pagamento no orçamento.",
+      "challenge": "Considerar despesas futuras e restrições da pergunta sem confundir saldo disponível e renda prevista.",
+      "features": [
+        "Consulta de extrato",
+        "Análise de gastos",
+        "Simulação de cenários financeiros"
+      ],
+      "stack": "React, TypeScript, Node.js, Fastify, SQLite, OpenAI API, Tailwind CSS, PWA",
+      "images": {
+        "zod-simulacao": "Simulação de compra com o Zod",
+        "visao-geral": "Resumo financeiro",
+        "extrato": "Extrato"
+      }
+    },
+    {
+      "title": "Integração WhatsApp API",
+      "repo": "whatsapp-api",
+      "filters": [
+        2
+      ],
+      "problem": "Uma mensagem pode chegar mais de uma vez pelo webhook e aparecer duplicada no atendimento.",
+      "solution": "Implementei um backend que registra contatos, conversas e mensagens da API oficial e atualiza a interface via Socket.IO.",
+      "challenge": "Reconhecer reentregas pelo identificador único da mensagem e manter cada conversa no canal correto.",
+      "features": [
+        "Recepção por webhook",
+        "Persistência no PostgreSQL",
+        "Envio de respostas autenticadas"
+      ],
+      "stack": "Node.js, Express, Prisma, PostgreSQL, Socket.IO, WhatsApp Cloud API",
+      "images": {
+        "fluxo": "Fluxo documentado no README da API"
+      }
+    },
+    {
+      "title": "Portfólio pessoal",
+      "repo": "portfolio-leonardo-gabriel",
+      "filters": [
+        1
+      ],
+      "problem": "Recrutadores precisam localizar projetos, experiência e currículo em poucos passos.",
+      "solution": "Construí este site em React e TypeScript, com uma fonte comum de dados para a página e o currículo.",
+      "challenge": "Manter a versão estática e a renderização com Vinext consistentes.",
+      "features": [
+        "Filtros e galerias acessíveis",
+        "Tema persistente",
+        "Currículo para impressão"
+      ],
+      "stack": "React, TypeScript, Vite, Vinext",
+      "images": {
+        "portfolio": "Página inicial do portfólio"
+      }
+    }
+  ]
+}

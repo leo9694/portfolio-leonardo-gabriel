@@ -1,21 +1,16 @@
-# Portfólio — Leonardo Gabriel
+# Leonardo Gabriel | Portfólio
 
-Portfólio pessoal responsivo desenvolvido com React, TypeScript, Vite/vinext,
-CSS moderno e Lucide React.
+Use Node.js 22.13 ou superior. Execute `npm ci` e `npm run dev` para desenvolver com Vinext.
 
-## Executar localmente
+## Conteúdo
 
-```bash
-npm install
-npm run dev
-```
+- Edite contatos, projetos, histórico, formação e competências em `app/data/profile.json`. Atualize também os textos de apresentação em `app/components/Portfolio.tsx` e os metadados em `index.html` e `app/layout.tsx` se necessário.
+- Para recriar o PDF com Python 3, execute `python -m pip install reportlab` e `python build/cv.py` na raiz. Revise as duas páginas antes da compilação.
+- O retrato está em `public/leonardo.webp`. As imagens de demonstração em `public/projects` vêm dos respectivos repositórios de leo9694. O fluxo da API é uma reprodução do trecho do README. A primeira imagem de cada projeto define a capa.
+- Manrope é distribuída com licença OFL em public. Os símbolos de marcas em `app/data/icons.json` vêm do Simple Icons. Os ícones de interface usam Lucide.
 
-## Personalização rápida
+## Verificação e entrega
 
-- Foto, currículo e redes sociais: `app/data/portfolio.ts`
-- Skills, projetos e experiências: `app/data/portfolio.ts`
-- Cores e estilos: `app/globals.css`
-- Conteúdo e seções: `app/components/Portfolio.tsx`
+Execute `npx tsc --noEmit --incremental false`, `npm test` e `npm run build:static`. O último comando substitui public_html, renderiza o HTML com React e inclui os recursos locais. Para conferir, use `npx vite preview --config vite.static.config.ts`.
 
-Para usar a foto, adicione o arquivo à pasta `public` e altere `profile.photo`
-para o caminho público, por exemplo `/leonardo.jpg`.
+Somente o conteúdo de public_html deve ser servido pelo Nginx na raiz do domínio. Não inclua a pasta work, o repositório ou arquivos de ambiente. Antes de substituir uma versão, mantenha uma cópia do diretório anterior para reversão.

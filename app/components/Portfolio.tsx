@@ -1,374 +1,387 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
-  ArrowDownToLine, ArrowRight, ArrowUp, BriefcaseBusiness, CalendarDays,
-  Check, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, Mail,
-  MapPin, Menu, MessageCircle, Rocket, UserRound, X,
+  Download,
+  FolderOpen,
+  Sun,
+  Moon,
+  MapPin,
+  Menu,
+  X,
+  CodeXml,
+  Network,
+  BrainCircuit,
+  Workflow,
+  Blocks,
+  Database,
+  Mail,
+  GraduationCap,
+  Check,
+  Plus,
+  Eye,
+  ChevronUp,
 } from "lucide-react";
-import {
-  experiences, navigation, profile, projects, skills, socialLinks,
-} from "../data/portfolio";
-import { ProjectVisual } from "./ProjectVisual";
-import { SectionHeading } from "./SectionHeading";
+import d from "../data/profile.json";
+import { Projects } from "./Projects";
+import icons from "../data/icons.json";
 
-export function Portfolio() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("inicio");
-  const [imageModal, setImageModal] = useState<{
-    title: string;
-    images: string[];
-    index: number;
-  } | null>(null);
-
-  useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>("main section[id]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-32% 0px -58% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!imageModal) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setImageModal(null);
-      if (event.key === "ArrowLeft") {
-        setImageModal((current) => current && ({
-          ...current,
-          index: (current.index - 1 + current.images.length) % current.images.length,
-        }));
-      }
-      if (event.key === "ArrowRight") {
-        setImageModal((current) => current && ({
-          ...current,
-          index: (current.index + 1) % current.images.length,
-        }));
-      }
-    };
-
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [imageModal]);
-
-  const closeMenu = () => setMenuOpen(false);
-  const openProjectImage = (
-    project: (typeof projects)[number],
-    index: number,
-  ) => {
-    const coverImages = Array.isArray(project.cover)
-      ? project.cover
-      : project.cover
-        ? [project.cover]
-        : [];
-    const images = project.gallery ?? coverImages;
-    const initialIndex = project.gallery ? 0 : index;
-    if (images.length) {
-      setImageModal({ title: project.title, images, index: initialIndex });
-    }
-  };
-
+const sections = [
+  "Início",
+  "Sobre",
+  "Projetos",
+  "Experiência",
+  "Tecnologias",
+  "Formação",
+  "Contato",
+];
+const slug = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+const specialties = [
+  "Desenvolvimento Full Stack",
+  "Desenvolvimento de APIs",
+  "Inteligência Artificial",
+  "Integração de sistemas",
+  "Automação de processos",
+  "Sistemas ERP",
+];
+const logos: Record<string, string> = icons;
+function Logo({ name }: { name: string }) {
+  return logos[name] ? (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d={logos[name]} />
+    </svg>
+  ) : (
+    <CodeXml />
+  );
+}
+function Social() {
   return (
     <>
-      <header className="site-header">
-        <div className="container header-inner">
-          <a className="brand" href="#inicio" onClick={closeMenu}>
-            Leonardo <span>Gabriel</span><i aria-hidden="true">.</i>
-          </a>
-          <button
-            className="menu-toggle"
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((current) => !current)}
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-          <nav className={menuOpen ? "nav nav--open" : "nav"} aria-label="Menu principal">
-            {navigation.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={activeSection === item.href.slice(1) ? "active" : ""}
-                onClick={closeMenu}
-              >
-                {item.label}
-              </a>
-            ))}
-            <a className="button button--cv" href={profile.cv} download>
-              Download CV <ArrowDownToLine size={16} />
+      <a href={d.github} target="_blank" rel="noreferrer">
+        <Logo name="GitHub" />
+        GitHub
+      </a>
+      <a href={d.linkedin} target="_blank" rel="noreferrer">
+        <Logo name="LinkedIn" />
+        LinkedIn
+      </a>
+    </>
+  );
+}
+function CV() {
+  return (
+    <a className="cv" download href={d.pdf}>
+      <Download />
+      Baixar currículo
+    </a>
+  );
+}
+function Header() {
+  const [dark, setDark] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("inicio");
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    setDark(document.documentElement.dataset.theme === "dark");
+    const items = Array.from(document.querySelectorAll("section"));
+    function scroll() {
+      const end =
+        window.scrollY + innerHeight >=
+        document.documentElement.scrollHeight - 3;
+      setActive(
+        end
+          ? "contato"
+          : items
+              .filter(
+                (el) => el.getBoundingClientRect().top <= innerHeight * 0.32,
+              )
+              .pop()?.id || "inicio",
+      );
+    }
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
+  return (
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="wrap">
+        <a className="brand" href="#inicio" onClick={() => setOpen(false)}>
+          <b>LG</b>Leonardo Gabriel
+        </a>
+        <button
+          className="menu"
+          ref={toggle}
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
+          aria-controls="nav"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="nav" className={open ? "open" : ""}>
+          {sections.map((s) => (
+            <a
+              key={s}
+              href={"#" + slug(s)}
+              aria-current={active === slug(s) ? "location" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {s}
             </a>
-          </nav>
-        </div>
-      </header>
-
+          ))}
+          <CV />
+        </nav>
+        <button
+          aria-label={dark ? "Ativar tema claro" : "Ativar tema escuro"}
+          onClick={() => {
+            const theme = dark ? "light" : "dark";
+            document.documentElement.dataset.theme = theme;
+            setDark(!dark);
+            try {
+              localStorage.setItem("theme", theme);
+            } catch {}
+          }}
+        >
+          {dark ? <Sun /> : <Moon />}
+        </button>
+        <CV />
+      </div>
+    </header>
+  );
+}
+export function Portfolio() {
+  return (
+    <>
+      <a className="skip" href="#inicio">
+        Ir para o conteúdo
+      </a>
+      <Header />
       <main>
-        <section id="inicio" className="hero">
-          <div className="hero-glow" aria-hidden="true" />
-          <div className="container hero-grid">
-            <div className="hero-copy reveal">
-              <span className="hero-kicker">Olá, eu sou</span>
-              <h1>Leonardo <span>Gabriel</span></h1>
-              <p className="hero-role">Desenvolvedor de Sistemas • Analista de TI</p>
-              <p className="hero-description">
-                Desenvolvo e personalizo sistemas web, integrações e automações,
-                conectando aplicações, ERPs, bancos de dados e plataformas externas às
-                necessidades reais do negócio.
-              </p>
-              <div className="hero-actions">
-                <a className="button button--primary" href="#projetos">
-                  Ver meus projetos <ArrowRight size={18} />
-                </a>
-                <a className="button button--secondary" href="#contato">
-                  Entrar em contato <MessageCircle size={18} />
-                </a>
-              </div>
-              <div className="socials" aria-label="Redes sociais">
-                <a href={socialLinks.email} aria-label="E-mail"><Mail /></a>
-                <a href={socialLinks.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a>
-              </div>
-            </div>
-
-            <div className="portrait-wrap reveal reveal--delay">
-              <div className="portrait-halo" aria-hidden="true" />
-              <div className="portrait-card">
-                {profile.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={profile.photo} alt="Leonardo Gabriel, Desenvolvedor de Sistemas e Analista de TI" />
-                ) : (
-                  <div className="portrait-placeholder">
-                    <UserRound size={88} strokeWidth={1} />
-                    <strong>Sua foto profissional</strong>
-                    <span>Configure em app/data/portfolio.ts</span>
-                  </div>
-                )}
-                <span className="portrait-corner portrait-corner--one" aria-hidden="true" />
-                <span className="portrait-corner portrait-corner--two" aria-hidden="true" />
-              </div>
-              <div className="availability">
-                <i aria-hidden="true" />
-                <span><strong>Disponível</strong> para novos projetos</span>
-              </div>
-            </div>
-          </div>
-          <a className="scroll-cue" href="#sobre" aria-label="Ir para a seção Sobre">
-            <span>Role para descobrir</span>
-            <ArrowDownToLine size={16} />
-          </a>
-        </section>
-
-        <section id="sobre" className="section section--about">
-          <div className="container about-grid">
-            <div className="about-copy reveal">
-              <SectionHeading eyebrow="Sobre mim" title="Quem sou eu?" />
+        <section id="inicio">
+          <div className="wrap hero">
+            <div className="intro">
+              <span className="status">
+                Disponível para oportunidades remotas
+              </span>
+              <h1>
+                <small>Olá, eu sou</small>Leonardo <em>Gabriel</em>.
+              </h1>
+              <h2>{d.role}</h2>
               <p>
-                Sou profissional de Tecnologia da Informação com experiência em
-                desenvolvimento web, integrações de sistemas, automação de processos e
-                personalização de soluções empresariais. Tenho perfil proativo,
-                facilidade para aprender, pensamento analítico e foco em melhoria contínua.
+                {d.intro} Desenvolvo aplicações web e soluções que facilitam o
+                trabalho de equipes comerciais, administrativas e operacionais.
               </p>
-              <div className="about-signature"><span />Tecnologia com propósito</div>
+              <div className="actions">
+                <a className="primary" href="#projetos">
+                  <FolderOpen />
+                  Ver projetos
+                </a>
+                <CV />
+              </div>
+              <div className="social">
+                <Social />
+                <span>
+                  <MapPin />
+                  {d.city}
+                </span>
+              </div>
             </div>
-            <div className="stats-grid reveal reveal--delay">
-              <article className="stat-card">
-                <CalendarDays /><strong>5+</strong><span>Anos de experiência</span>
-              </article>
-              <article className="stat-card">
-                <MapPin /><strong>Jaciara — MT</strong><span>Localização</span>
-              </article>
-              <article className="stat-card">
-                <GraduationCap /><strong>Ciência da Computação — UFMT</strong><span>Formação</span>
-              </article>
-              <article className="stat-card">
-                <Rocket /><strong>Proativo, analítico e focado em soluções</strong><span>Mindset</span>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="skills" className="section section--skills">
-          <div className="container">
-            <div className="section-row">
-              <SectionHeading eyebrow="Minhas Skills" description="Tecnologias que transformo em soluções." />
-              <span className="section-index" aria-hidden="true">01</span>
-            </div>
-            <div className="skills-grid reveal">
-              {skills.map(({ name, icon: Icon }) => (
-                <article className="skill-card" key={name}>
-                  <Icon aria-hidden="true" />
-                  <span>{name}</span>
-                </article>
-              ))}
+            <div className="portrait">
+              <img
+                src="/leonardo.webp"
+                width="900"
+                height="1322"
+                alt="Leonardo Gabriel"
+                fetchPriority="high"
+              />
+              <i aria-hidden="true" />
             </div>
           </div>
         </section>
-
-        <section id="projetos" className="section section--projects">
-          <div className="container">
-            <div className="section-row">
-              <SectionHeading eyebrow="Projetos em destaque" description="Soluções que unem estratégia, design e código." />
-              <a className="text-link" href="#contato">Ver todos os projetos <ArrowRight size={17} /></a>
+        <section id="sobre">
+          <div className="wrap split">
+            <div>
+              <h2>Sobre mim</h2>
+              <p>
+                Trabalho com tecnologia há cerca de 10 anos. Sou técnico em
+                Informática e cursei Ciência da Computação na UFMT, onde comecei
+                a desenvolver para a web. Desde então, trabalhei com sistemas
+                governamentais, aplicações empresariais, bancos de dados e
+                infraestrutura.
+              </p>
+              <p>
+                Hoje sou desenvolvedor Full Stack e responsável pela TI da Norte
+                Sul Sementes. Converso com quem usa o sistema, defino a solução
+                e acompanho cada etapa, do código à manutenção em produção.
+              </p>
+              <p>
+                Também uso IA no desenvolvimento de software e crio agentes que
+                consultam dados e conectam sistemas por meio de APIs.
+              </p>
             </div>
-            <div className="projects-grid reveal">
-              {projects.map((project, index) => (
-                <article className="project-card" key={project.title}>
-                  <span className="project-number">0{index + 1}</span>
-                  <ProjectVisual
-                    type={project.type}
-                    cover={project.cover}
-                    title={project.title}
-                    onOpen={(imageIndex) => openProjectImage(project, imageIndex)}
-                  />
-                  <div className="project-content">
-                    <div className="project-title-row">
-                      <h3>{project.title}</h3>
-                      <a href={project.href} aria-label={`Abrir projeto ${project.title}`}><ExternalLink /></a>
-                    </div>
-                    <p>{project.description}</p>
-                    <div className="tags">
-                      {project.technologies.map((tech) => <span key={tech}>{tech}</span>)}
-                    </div>
+            <div className="special">
+              <h3>Especialidades</h3>
+              {[CodeXml, Network, BrainCircuit, Blocks, Workflow, Database].map(
+                (Icon, i) => (
+                  <div key={i}>
+                    <span>
+                      <Icon />
+                    </span>
+                    {specialties[i]}
                   </div>
-                </article>
-              ))}
+                ),
+              )}
             </div>
           </div>
         </section>
-
-        <section id="experiencia" className="section section--experience">
-          <div className="container">
-            <div className="section-row">
-              <SectionHeading eyebrow="Experiência profissional" description="Uma trajetória construída resolvendo problemas reais." />
-              <span className="section-index" aria-hidden="true">03</span>
+        <Projects />
+        <section id="experiencia">
+          <div className="wrap">
+            <h2>Experiência profissional</h2>
+            {d.jobs.map(([company, role, date, text]) => (
+              <article className="job" key={date}>
+                <strong>{date}</strong>
+                <div>
+                  <h3>{role}</h3>
+                  <b>{company}</b>
+                  <p>{text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="tecnologias">
+          <div className="wrap">
+            <h2>Tecnologias e competências</h2>
+            <h3>Principais competências</h3>
+            <div className="chips">
+              {[
+                "API REST",
+                "Inteligência Artificial",
+                "React",
+                "Node.js",
+                "TypeScript",
+                "IA generativa",
+                specialties[1],
+                specialties[0],
+                specialties[3],
+                specialties[4],
+              ].map((t) => (
+                <span key={t}>
+                  {t.includes("IA ") || t.includes("Inteligência") ? (
+                    <BrainCircuit />
+                  ) : (
+                    <Logo name={t} />
+                  )}
+                  {t}
+                </span>
+              ))}
             </div>
-            <div className="timeline reveal">
-              {experiences.map((experience) => (
-                <article className="timeline-item" key={experience.company}>
-                  <span className="timeline-dot" aria-hidden="true" />
-                  <div className="timeline-company">
-                    <h3>{experience.company}</h3>
-                    <span>{experience.role}</span>
+            <p>
+              Outras ferramentas e técnicas que usei em projetos ou estudei, por
+              área.
+            </p>
+            <div className="areas">
+              {Object.entries(d.skills).map(([group, list]) => (
+                <details key={group}>
+                  <summary>
+                    <Logo name={list.split(", ")[0]} />
+                    {group}
+                    <Plus />
+                  </summary>
+                  <div className="chips">
+                    {list.split(", ").map((t) => (
+                      <span key={t}>
+                        {logos[t] && <Logo name={t} />}
+                        {t}
+                      </span>
+                    ))}
                   </div>
-                  <time>{experience.period}</time>
-                  <p>{experience.description}</p>
-                </article>
+                </details>
               ))}
             </div>
           </div>
         </section>
-
-        <section id="contato" className="section section--contact">
-          <div className="container contact-card reveal">
-            <div className="contact-copy">
-              <span className="eyebrow"><span aria-hidden="true" />Entre em contato</span>
-              <h2>Vamos conversar sobre<br />o seu <em>projeto!</em></h2>
-              <p>Estou disponível para novas oportunidades.</p>
+        <section id="formacao">
+          <div className="wrap split">
+            <div>
+              <h2>Formação acadêmica</h2>
+              {d.education.map(([a, b, c]) => (
+                <article key={a}>
+                  <h3>
+                    <GraduationCap />
+                    {a}
+                  </h3>
+                  <p>
+                    {b}
+                    <br />
+                    {c}
+                  </p>
+                </article>
+              ))}
+              <h3>Idiomas</h3>
+              <p>{d.languages.join(" · ")}</p>
             </div>
-            <div className="contact-links">
-              <a href={socialLinks.email}>
-                <span><Mail /></span>
-                <div><small>E-mail</small><strong>leop.gabriel9@gmail.com</strong></div>
-                <ArrowRight />
+            <div>
+              <h3>Cursos e certificações</h3>
+              {d.courses.map((c) => (
+                <div className="course" key={c}>
+                  <Check />
+                  {c}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="contato">
+          <div className="wrap split">
+            <div>
+              <h2>Vamos conversar?</h2>
+              <p>Disponível para trabalho remoto · Jaciara, MT — Brasil</p>
+              <div className="actions">
+                <CV />
+                <a href={d.pdf} target="_blank" rel="noreferrer">
+                  <Eye />
+                  Visualizar currículo
+                </a>
+              </div>
+            </div>
+            <div className="links">
+              <a href={"mailto:" + d.email}>
+                <Mail />
+                {d.email}
               </a>
-              <a href={socialLinks.whatsapp} target="_blank" rel="noreferrer">
-                <span><MessageCircle /></span>
-                <div><small>WhatsApp</small><strong>(66) 99721-2427</strong></div>
-                <ArrowRight />
+              <a href={d.whatsapp}>
+                <Logo name="WhatsApp" />
+                {d.phone}
               </a>
-              <div className="contact-location">
-                <span><MapPin /></span>
-                <div><small>Localização</small><strong>Jaciara — MT</strong></div>
-                <Check />
+              <div className="social">
+                <Social />
               </div>
             </div>
           </div>
         </section>
       </main>
-
-      {imageModal && (
-        <div
-          className="image-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="image-modal-title"
-          onClick={() => setImageModal(null)}
-        >
-          <div className="image-modal-panel" onClick={(event) => event.stopPropagation()}>
-            <div className="image-modal-header">
-              <div>
-                <span>Visualização do projeto</span>
-                <h2 id="image-modal-title">{imageModal.title}</h2>
-              </div>
-              <button
-                type="button"
-                className="image-modal-close"
-                onClick={() => setImageModal(null)}
-                aria-label="Fechar imagem ampliada"
-                autoFocus
-              >
-                <X />
-              </button>
-            </div>
-            <div className="image-modal-stage">
-              {imageModal.images.length > 1 && (
-                <button
-                  type="button"
-                  className="image-modal-nav image-modal-nav--previous"
-                  onClick={() => setImageModal((current) => current && ({
-                    ...current,
-                    index: (current.index - 1 + current.images.length) % current.images.length,
-                  }))}
-                  aria-label="Imagem anterior"
-                >
-                  <ChevronLeft />
-                </button>
-              )}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={imageModal.images[imageModal.index]}
-                alt={`${imageModal.title} - imagem ampliada ${imageModal.index + 1}`}
-              />
-              {imageModal.images.length > 1 && (
-                <button
-                  type="button"
-                  className="image-modal-nav image-modal-nav--next"
-                  onClick={() => setImageModal((current) => current && ({
-                    ...current,
-                    index: (current.index + 1) % current.images.length,
-                  }))}
-                  aria-label="Próxima imagem"
-                >
-                  <ChevronRight />
-                </button>
-              )}
-            </div>
-            {imageModal.images.length > 1 && (
-              <div className="image-modal-counter" aria-live="polite">
-                {imageModal.index + 1} / {imageModal.images.length}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      <footer>
-        <div className="container footer-inner">
-          <a className="brand brand--footer" href="#inicio">Leonardo <span>Gabriel</span><i>.</i></a>
-          <p>© 2026 Leonardo Gabriel. Todos os direitos reservados.</p>
-          <div className="footer-note"><BriefcaseBusiness size={15} /> Desenvolvido com atenção aos detalhes</div>
-        </div>
+      <footer className="wrap">
+        © 2026 Leonardo Gabriel
+        <a href="#inicio">
+          Voltar ao topo
+          <ChevronUp />
+        </a>
       </footer>
-      <a className="back-to-top" href="#inicio" aria-label="Voltar ao topo"><ArrowUp /></a>
     </>
   );
 }
